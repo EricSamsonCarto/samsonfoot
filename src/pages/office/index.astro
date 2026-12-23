@@ -1,35 +1,8 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-
-const officePhotos = [
-  '/office/IMG_8613.JPEG',
-  '/office/IMG_8618.JPEG',
-  '/office/IMG_8632.JPEG'
-];
 ---
 
 <ContentLayout title="Our Office - Samson Foot and Ankle">
-  <!-- carousel -->
-  <!-- <section class="mb-5 w-full max-w-2xl mx-auto">
-    <div>
-      <div id="office-carousel" class="splide">
-        <div class="splide__track">
-          <ul class="splide__list">
-            {officePhotos.map((photo, index) => (
-              <li class="splide__slide">
-                <img
-                  src={photo}
-                  alt={`Office photo ${index + 1}`}
-                  class="w-full h-auto rounded-lg shadow-lg"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
   <!-- address and directions -->
   <section class="mb-4 mt-3 w-full max-w-xl mx-auto">
     <div>
@@ -41,26 +14,26 @@ const officePhotos = [
 
           <div class="space-y-3">
             <div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-1">Address</h3>
               <p class="text-gray-600 leading-relaxed">
-				        <h3 class="text-lg font-semibold text-gray-800 mb-1">Address</h3>
                 20 Main St<br>
                 Oakland, ME 04963
               </p>
             </div>
 
             <div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-1">Hours</h3>
               <p class="text-gray-600 leading-relaxed">
-				        <h3 class="text-lg font-semibold text-gray-800 mb-1">Hours</h3>
                 Tuesday-Wednesday-Thursday
                 <br>
-                9:00 AM - 4:30 PM
+                9:00 AM - 5:00 PM
               </p>
             </div>
 
             <div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-1">Phone</h3>
               <p class="text-gray-600">
-				        <h3 class="text-lg font-semibold text-gray-800 mb-1">Phone</h3>
-                <a href="tel:5551234668" class="text-blue-600 hover:text-blue-700 transition-colors no-underline">
+                <a href="tel:207-458-1809" class="text-blue-600 hover:text-blue-700 transition-colors no-underline">
                   207-458-1809
                 </a>
               </p>
@@ -97,7 +70,7 @@ const officePhotos = [
     </div>
   </section>
 
-  <!-- leaflet map -->
+  <!-- map -->
   <section class="mb-8 w-full max-w-2xl mx-auto">
     <div>
       <div id="office-map" class="w-full h-80 rounded-lg shadow-lg border border-gray-200" style="z-index: 1; position: relative;"></div>
@@ -107,73 +80,29 @@ const officePhotos = [
 
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
-<!-- Leaflet -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-<!-- Maplibre GL -->
-<link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
-
 <script>
-  import { Splide } from '@splidejs/splide';
+  import { Map, Marker, NavigationControl, Popup } from 'maplibre-gl';
+  import 'maplibre-gl/dist/maplibre-gl.css';
 
-  function loadScript(src: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error(`Failed to load: ${src}`));
-      document.head.appendChild(script);
-    });
-  }
+  const center: [number, number] = [-69.714991, 44.547585];
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    try {
-      await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
-      await loadScript('https://unpkg.com/maplibre-gl@5.7.0/dist/maplibre-gl.js');
-      await loadScript(
-        'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.0/leaflet-maplibre-gl.js'
-      );
+  const map = new Map({
+    container: 'office-map',
+    style: 'https://tiles.openfreemap.org/styles/liberty',
+    center,
+    zoom: 15,
+  });
+  map.addControl(new NavigationControl());
 
-      const L = (window as any).L;
+  new Marker()
+    .setLngLat(center)
+    .setPopup(new Popup().setHTML('Samson Foot and Ankle<br>20 Main St<br>Oakland, ME 04963'))
+    .addTo(map)
+    .togglePopup();
 
-      const map = L.map('office-map').setView(
-        [44.547585, -69.714991],
-        15
-      );
-
-      L.maplibreGL({
-        style: 'https://tiles.openfreemap.org/styles/liberty',
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(map);
-
-      L.marker([44.547585, -69.714991])
-        .addTo(map)
-        .bindPopup(
-          'Samson Foot and Ankle<br>20 Main St<br>Oakland, ME 04963'
-        )
-        .openPopup();
-
-      const response = await fetch('/office/office_location.geojson');
-
-      if (!response.ok) {
-        throw new Error(
-          `Failed to load GeoJSON: ${response.status} ${response.statusText}`
-        );
-      }
-
-      const data = await response.json();
-
-      L.geoJSON(data, {
-        style: {
-          color: 'red',
-          weight: 2,
-          fillColor: 'red',
-          fillOpacity: 0.2
-        }
-      }).addTo(map);
-    } catch (error) {
-      console.error('Error loading map libraries or map data:', error);
-    }
+  map.on('load', () => {
+    map.addSource('office', { type: 'geojson', data: '/office/office_location.geojson' });
+    map.addLayer({ id: 'office-fill', type: 'fill', source: 'office', paint: { 'fill-color': 'red', 'fill-opacity': 0.2 } });
+    map.addLayer({ id: 'office-line', type: 'line', source: 'office', paint: { 'line-color': 'red', 'line-width': 2 } });
   });
 </script>

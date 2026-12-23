@@ -45,7 +45,7 @@ import certImage from '../../public/cert.png';
 			"medicalSpecialty": ["Podiatry", "Foot and Ankle Surgery"],
 			"priceRange": "$$",
 			"paymentAccepted": "Cash, Check, Card",
-			"openingHours": "Tu,We,Th, 09:00-17:00"
+			"openingHours": "Tu-Th 09:00-17:00"
 		}
 	</script>
 	<script type="application/ld+json" slot="head">
@@ -94,6 +94,9 @@ import certImage from '../../public/cert.png';
 			]
 		}
 	</script>
+	<noscript slot="head">
+		<style>.hero-text .word, .buttons-section { opacity: 1 !important; transform: none !important; }</style>
+	</noscript>
 	<section class="hero-gradient min-h-[70vh] flex flex-col items-center justify-center px-6 sm:px-8 lg:px-12 pb-1">
 		<div class="text-center max-w-4xl mx-auto">
 			<div class="hero-text mb-4">

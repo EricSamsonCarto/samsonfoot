@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://samsonfoot.com/sitemap.xml
+Sitemap: https://samsonfoot.com/sitemap-index.xml

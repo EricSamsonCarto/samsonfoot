@@ -32,7 +32,7 @@ import logoImage from '../../public/logo/just_foot_optimized.png';
 
       <!-- mobile collapsable action -->
       <div class="absolute inset-y-0 right-0 flex items-center lg:hidden">
-        <button id="mobile-menu-button" type="button" class="relative inline-flex items-center justify-center rounded-md p-2 text-white bg-white/5 hover:bg-transparent focus:outline-2 focus:-outline-offset-1 focus:outline-blue-500">
+        <button id="mobile-menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" class="relative inline-flex items-center justify-center rounded-md p-2 text-white bg-white/5 hover:bg-transparent focus:outline-2 focus:-outline-offset-1 focus:outline-blue-500">
           <span class="absolute -inset-0.5"></span>
           <span class="sr-only">Open main menu</span>
 
@@ -74,7 +74,8 @@ import logoImage from '../../public/logo/just_foot_optimized.png';
     if (mobileMenuButton && mobileMenu && hamburgerIcon && closeIcon) {
         mobileMenuButton.addEventListener('click', (): void => {
             // menu toggle
-            mobileMenu.classList.toggle('hidden');
+            const isOpen = !mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
 
             // icon toggle
             hamburgerIcon.classList.toggle('hidden');
