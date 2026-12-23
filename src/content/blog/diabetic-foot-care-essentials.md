@@ -3,10 +3,8 @@ title: "Diabetic Foot Care: The Daily Habits That Could Save Your Feet"
 description: "Essential daily practices every diabetic should know to prevent serious foot complications and maintain healthy feet for life."
 publishDate: 2025-05-02
 author: "Dr. Richard T. Samson"
-image: "/blog/diabetic-care/foot-diagram.jpg"
+image: "../../assets/blog/diabetic-care/foot-diagram.jpg"
 ---
-
-# Diabetic Foot Care: The Daily Habits That Could Save Your Feet
 
 Living with diabetes means your feet need VIP treatment. What might be a minor issue for someone else can become a serious problem for you. But here's the good news: most diabetic foot complications are completely preventable with the right daily habits.
 

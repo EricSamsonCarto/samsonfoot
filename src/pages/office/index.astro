@@ -1,8 +1,9 @@
 ---
-import ContentLayout from '../../layouts/ContentLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site';
 ---
 
-<ContentLayout title="Our Office - Samson Foot and Ankle">
+<Layout title="Office & Directions | Samson Foot + Ankle, Oakland, ME" description={`Samson Foot + Ankle is at ${site.street}, ${site.city}, ${site.region} ${site.zip}, minutes from Waterville. Office hours, phone number, and directions.`}>
   <!-- address and directions -->
   <section class="mb-4 mt-3 w-full max-w-xl mx-auto">
     <div>
@@ -10,31 +11,31 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 
         <!-- address and phone -->
         <div class="space-y-4">
-          <h2 class="text-2xl font-bold text-gray-900 -mb-2">Visit Our Office</h2>
+          <h1 class="text-2xl font-bold text-gray-900">Visit Our Office</h1>
 
           <div class="space-y-3">
             <div>
-              <h3 class="text-lg font-semibold text-gray-800 mb-1">Address</h3>
+              <h2 class="text-lg font-semibold text-gray-800 mb-1">Address</h2>
               <p class="text-gray-600 leading-relaxed">
-                20 Main St<br>
-                Oakland, ME 04963
+                {site.street}<br>
+                {site.city}, {site.region} {site.zip}
               </p>
             </div>
 
             <div>
-              <h3 class="text-lg font-semibold text-gray-800 mb-1">Hours</h3>
+              <h2 class="text-lg font-semibold text-gray-800 mb-1">Hours</h2>
               <p class="text-gray-600 leading-relaxed">
-                Tuesday-Wednesday-Thursday
+                {site.hoursDays}
                 <br>
-                9:00 AM - 5:00 PM
+                {site.hoursTime}
               </p>
             </div>
 
             <div>
-              <h3 class="text-lg font-semibold text-gray-800 mb-1">Phone</h3>
+              <h2 class="text-lg font-semibold text-gray-800 mb-1">Phone</h2>
               <p class="text-gray-600">
-                <a href="tel:207-458-1809" class="text-blue-600 hover:text-blue-700 transition-colors no-underline">
-                  207-458-1809
+                <a href={`tel:${site.phone}`} class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800">
+                  {site.phone}
                 </a>
               </p>
             </div>
@@ -47,7 +48,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 
           <div class="flex flex-col items-start space-y-4">
             <a
-              href="https://maps.app.goo.gl/iUhDYVSQce5nRF3f7"
+              href={site.googleMaps}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-block bg-gray-900 hover:bg-gray-800 text-white text-base font-medium px-4 py-2 rounded-md hover:text-blue-300 transition-all duration-300 no-underline"
@@ -56,7 +57,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
             </a>
 
             <a
-              href="https://maps.apple.com/place?address=20+Main+St%2C+Oakland%2C+ME++04963%2C+United+States&coordinate=44.5474685%2C-69.7150203&name=20+Main+St"
+              href={site.appleMaps}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-block bg-gray-900 hover:bg-gray-800 text-white text-base font-medium px-4 py-2 rounded-md hover:text-blue-300 transition-all duration-300 no-underline"
@@ -76,37 +77,47 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
       <div id="office-map" class="w-full h-80 rounded-lg shadow-lg border border-gray-200" style="z-index: 1; position: relative;"></div>
     </div>
   </section>
-</ContentLayout>
+</Layout>
 
 
 
 <script>
-  import { Map, Marker, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl';
-  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-  import 'maplibre-gl/dist/maplibre-gl.css';
+  import { site } from '../../site';
 
-  // bundlers don't copy the worker next to maplibre's chunk, so point at the emitted asset
-  setWorkerUrl(workerUrl);
+  // the map library is large, so it only downloads once the map is about to scroll into view
+  const mapEl = document.getElementById('office-map')!;
 
-  const center: [number, number] = [-69.714991, 44.547585];
+  new IntersectionObserver(async (entries, observer) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
 
-  const map = new Map({
-    container: 'office-map',
-    style: 'https://tiles.openfreemap.org/styles/bright',
-    center,
-    zoom: 15,
-  });
-  map.addControl(new NavigationControl());
+    const [{ Map, Marker, NavigationControl, Popup, setWorkerUrl }, { default: workerUrl }] = await Promise.all([
+      import('maplibre-gl'),
+      // bundlers don't copy the worker next to maplibre's chunk, so point at the emitted asset
+      import('maplibre-gl/dist/maplibre-gl-worker.mjs?url'),
+      import('maplibre-gl/dist/maplibre-gl.css'),
+    ]);
+    setWorkerUrl(workerUrl);
 
-  new Marker()
-    .setLngLat(center)
-    .setPopup(new Popup().setHTML('Samson Foot and Ankle<br>20 Main St<br>Oakland, ME 04963'))
-    .addTo(map)
-    .togglePopup();
+    const center: [number, number] = [site.lng, site.lat];
+    const map = new Map({
+      container: mapEl,
+      style: 'https://tiles.openfreemap.org/styles/bright',
+      center,
+      zoom: 15,
+    });
+    map.addControl(new NavigationControl());
 
-  map.on('load', () => {
-    map.addSource('office', { type: 'geojson', data: '/office/office_location.geojson' });
-    map.addLayer({ id: 'office-fill', type: 'fill', source: 'office', paint: { 'fill-color': 'red', 'fill-opacity': 0.2 } });
-    map.addLayer({ id: 'office-line', type: 'line', source: 'office', paint: { 'line-color': 'red', 'line-width': 2 } });
-  });
+    new Marker()
+      .setLngLat(center)
+      .setPopup(new Popup().setHTML(`${site.name}<br>${site.street}<br>${site.city}, ${site.region} ${site.zip}`))
+      .addTo(map)
+      .togglePopup();
+
+    map.on('load', () => {
+      map.addSource('office', { type: 'geojson', data: '/office/office_location.geojson' });
+      map.addLayer({ id: 'office-fill', type: 'fill', source: 'office', paint: { 'fill-color': 'red', 'fill-opacity': 0.2 } });
+      map.addLayer({ id: 'office-line', type: 'line', source: 'office', paint: { 'line-color': 'red', 'line-width': 2 } });
+    });
+  }, { rootMargin: '200px' }).observe(mapEl);
 </script>

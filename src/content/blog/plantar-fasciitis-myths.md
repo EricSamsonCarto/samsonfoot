@@ -3,10 +3,8 @@ title: "5 Plantar Fasciitis Myths That Are Keeping You in Pain"
 description: "Debunking common misconceptions about heel pain that might be preventing your recovery from plantar fasciitis."
 publishDate: 2025-07-08
 author: "Dr. Richard T. Samson"
-image: "/blog/plantar-fasciitis/heel-pain.jpg"
+image: "../../assets/blog/plantar-fasciitis/heel-pain.jpg"
 ---
-
-# 5 Plantar Fasciitis Myths That Are Keeping You in Pain
 
 If you've been dealing with that stabbing heel pain every morning, you've probably received plenty of well-meaning advice. Unfortunately, much of what people "know" about plantar fasciitis is actually myth disguised as wisdom.
 

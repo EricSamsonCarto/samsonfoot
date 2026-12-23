@@ -1,0 +1,53 @@
+---
+// imported here (not in a <style> block) so Tailwind's base styles reach every element, not just this file's
+import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  /** the homepage runs its sections edge to edge; every other page sits in a centered column */
+  fullWidth?: boolean;
+}
+
+const {
+  title,
+  description = "Samson Foot + Ankle - Oakland, Maine podiatrist offering expert foot and ankle care",
+  image,
+  noindex,
+  fullWidth = false,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} image={image} noindex={noindex} />
+    <slot name="head" />
+  </head>
+  <body class="bg-gray-50 text-gray-700 font-sans m-0 p-0 min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1">
+      <div class:list={[!fullWidth && 'mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-1']}>
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

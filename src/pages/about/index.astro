@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import headshotImage from '../../assets/headshot.jpg';
+import { site, physicianSchema, breadcrumbSchema } from '../../site';
+
+const credentials = [
+  'Doctor of Podiatric Medicine, Temple University School of Medicine, Department of Podiatry (then known as Pennsylvania College of Podiatric Medicine)',
+  'Four-year residency program in foot and ankle surgery, UPenn Presbyterian Medical Center',
+  'Diplomate, American Board of Foot and Ankle Surgery®',
+  'Fellow, American College of Foot and Ankle Surgeons (FACFAS)',
+  'First podiatrist in the state of Maine to be granted surgical privileges for the ankle',
+  'Staff, MaineGeneral Medical Center in Waterville',
+];
+
+const linkClass = 'font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800';
+---
+
+<Layout
+  title="Dr. Richard Samson, DPM | Podiatrist & Foot and Ankle Surgeon"
+  description="Richard Samson, DPM, is an experienced podiatrist and foot and ankle surgeon who has worked in the Waterville area for almost 30 years, now at Samson Foot + Ankle in Oakland, Maine."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(physicianSchema)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema([['Home', '/'], ['About Dr. Samson', '/about/']]))} />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="grid md:grid-cols-3 gap-8 md:gap-12 items-start">
+      <Image
+        src={headshotImage}
+        width={600}
+        alt="Dr. Richard T. Samson"
+        class="w-full max-w-xs mx-auto rounded-lg shadow-lg"
+        loading="eager"
+      />
+
+      <div class="md:col-span-2">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Dr. Richard T. Samson, DPM</h1>
+        <p class="text-lg text-gray-800 font-medium mt-2">Podiatrist and foot and ankle surgeon</p>
+        <p class="text-lg text-blue-700 font-medium">Diplomate, American Board of Foot and Ankle Surgery®</p>
+
+        <div class="mt-6 space-y-4 text-lg text-gray-700 leading-relaxed">
+          <p>
+            Richard Samson, DPM, is an experienced podiatrist and foot and ankle surgeon who has worked in the Waterville area for almost 30 years. He moved here from Philadelphia in 1996 with his wife Susan and four children, after completing a four-year residency program in foot and ankle surgery at UPenn Presbyterian Medical Center. Prior to this, he completed medical school at Temple University School of Medicine, Department of Podiatry (then known as Pennsylvania College of Podiatric Medicine), becoming a Doctor of Podiatric Medicine. Once here, he became the first podiatrist in the state of Maine to be granted surgical privileges for the ankle (in addition to the foot).
+          </p>
+          <p>
+            After founding Waterville Foot &amp; Ankle Center in 1999, the practice ran successfully until its merger with Inland Podiatry in 2014. Here he joined with Jared Wilkinson, DPM and Hilary Lee, FNP, forming a well-known and respected podiatry/foot and ankle surgery/lower extremity wound care group. However, with the sudden and unfortunate closing of Northern Light Inland Hospital in 2025, he has decided to return to his private practice roots and form Samson Foot + Ankle in Oakland.
+          </p>
+          <p>
+            Additionally, Dr. Samson has joined the staff at MaineGeneral Medical Center in Waterville in order to perform surgical procedures at Thayer Campus. Fortunately, this more expensive aspect of podiatric care is covered by most all insurances, since the hospital maintains its contracts with health insurance companies and bills the patient's insurance directly for these procedures.
+          </p>
+        </div>
+
+        <p class="mt-6 text-lg flex flex-col sm:flex-row gap-x-8 gap-y-2">
+          <a href={site.googleMaps} class={linkClass}>Read patient reviews on Google</a>
+          <a href="/blog/about-dr-samson/" class={linkClass}>Read about the new practice</a>
+        </p>
+      </div>
+    </div>
+
+    <section class="mt-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Training and credentials</h2>
+      <ul class="list-disc pl-6 space-y-2 text-lg text-gray-700 marker:text-blue-700">
+        {credentials.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="mt-12 mb-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Where to see Dr. Samson</h2>
+      <div class="grid sm:grid-cols-2 gap-6 text-lg text-gray-700">
+        <div class="rounded-lg border border-gray-300 bg-white p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Office visits</h3>
+          <p>{site.street}, {site.city}, {site.region} {site.zip}</p>
+          <p>{site.hoursDays}, {site.hoursTime}</p>
+          <p class="mt-2"><a href={`tel:${site.phone}`} class={linkClass}>{site.phone}</a></p>
+        </div>
+        <div class="rounded-lg border border-gray-300 bg-white p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Surgery</h3>
+          <p>MaineGeneral Medical Center, Thayer Campus, Waterville</p>
+          <p class="mt-2"><a href="/services/foot-ankle-surgery/" class={linkClass}>About foot and ankle surgery</a></p>
+        </div>
+      </div>
+    </section>
+
+    <CallToAction />
+  </div>
+</Layout>

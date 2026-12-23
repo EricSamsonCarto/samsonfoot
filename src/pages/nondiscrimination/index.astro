@@ -1,12 +1,13 @@
 ---
-import ContentLayout from '../../layouts/ContentLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import Prose from '../../components/Prose.astro';
 ---
 
-<ContentLayout title="Non-Discrimination - Samson Foot and Ankle">
+<Layout title="Non-Discrimination Notice | Samson Foot + Ankle">
   <div class="max-w-4xl mx-auto mb-8">
-    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Non-Discrimination</h1>
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mt-6 mb-8">Non-Discrimination</h1>
 
-    <div class="prose prose-lg max-w-none">
+    <Prose>
       <h2>Summary: Final Rule Implementing Section 1557 of the Affordable Care Act</h2>
 
       <p>
@@ -34,6 +35,6 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
         <li>Any health program that HHS itself administers</li>
         <li>Health Insurance Marketplaces and issuers that participate in those Marketplaces</li>
       </ul>
-    </div>
+    </Prose>
   </div>
-</ContentLayout>
+</Layout>

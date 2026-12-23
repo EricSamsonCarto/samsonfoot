@@ -1,6 +1,17 @@
 ---
 import { Image } from 'astro:assets';
-import logoImage from '../../public/logo/just_foot_optimized.png';
+import logoImage from '../assets/logo.png';
+import { site } from '../site';
+
+const links = [
+  { href: '/about/', label: 'About' },
+  { href: '/services/', label: 'Services' },
+  { href: '/office/', label: 'Office' },
+  { href: '/blog/direct-pay/', label: 'Direct Care' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/blog/', label: 'Blog' },
+];
 ---
 
 <nav class="sticky top-0 z-50 bg-gray-900 shadow-lg">
@@ -11,22 +22,18 @@ import logoImage from '../../public/logo/just_foot_optimized.png';
         <Image src={logoImage} alt="Samson Foot + Ankle Logo" class="h-16 w-auto mt-2" loading="eager" />
         <div class="flex flex-col -mt-2">
           <a href="/" class="no-underline">
-            <h1 class="text-xl font-bold text-white mb-0 rounded-md px-3 py-2 hover:bg-white/5 hover:text-blue-300 inline-block">Samson Foot + Ankle</h1>
+            <span class="text-xl font-bold text-white mt-[0.67em] mb-0 rounded-md px-3 py-2 hover:bg-white/5 hover:text-blue-300 inline-block">Samson Foot + Ankle</span>
           </a>
-          <a href="tel:207-458-1809" class="text-base text-gray-400 px-3 mb-2 -mt-1 hover:text-blue-300 transition-colors no-underline">207-458-1809</a>
+          <a href={`tel:${site.phone}`} class="text-base text-gray-400 px-3 mb-2 -mt-1 hover:text-blue-300 transition-colors no-underline">{site.phone}</a>
         </div>
       </div>
 
       <!-- desktop -->
       <div class="hidden lg:block">
         <div class="flex space-x-4">
-          <a href="/#meet-doctor" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">About</a>
-          <a href="/services/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">Services</a>
-          <a href="/office/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">Office</a>
-          <a href="/blog/direct-pay/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">Direct Care</a>
-          <a href="/contact/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">Contact</a>
-          <a href="/faq/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">FAQ</a>
-          <a href="/blog/" class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">Blog</a>
+          {links.map(({ href, label }) => (
+            <a href={href} class="no-underline rounded-md px-3 py-2 text-base font-medium text-white hover:bg-white/5 hover:text-blue-300">{label}</a>
+          ))}
         </div>
       </div>
 
@@ -51,36 +58,23 @@ import logoImage from '../../public/logo/just_foot_optimized.png';
     <!-- mobile menu-->
     <div id="mobile-menu" class="lg:hidden hidden">
       <div class="space-y-1 px-1 pt-2 pb-3">
-        <a href="/#meet-doctor" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">About</a>
-        <a href="/services/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">Services</a>
-        <a href="/office/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">Office</a>
-        <a href="/blog/direct-pay/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">Direct Care</a>
-        <a href="/contact/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">Contact</a>
-        <a href="/faq/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">FAQ</a>
-        <a href="/blog/" class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">Blog</a>
+        {links.map(({ href, label }) => (
+          <a href={href} class="no-underline block rounded-md px-3 py-2 text-lg font-medium text-white hover:bg-white/5 hover:text-blue-300">{label}</a>
+        ))}
       </div>
-
     </div>
   </div>
 </nav>
 
 <script>
-  document.addEventListener('DOMContentLoaded', (): void => {
-    const mobileMenuButton: HTMLElement | null = document.getElementById('mobile-menu-button');
-    const mobileMenu: HTMLElement | null = document.getElementById('mobile-menu');
-    const hamburgerIcon: HTMLElement | null = document.getElementById('hamburger-icon');
-    const closeIcon: HTMLElement | null = document.getElementById('close-icon');
+  // module scripts run after the HTML is parsed, so the elements already exist
+  const button = document.getElementById('mobile-menu-button')!;
+  const menu = document.getElementById('mobile-menu')!;
 
-    if (mobileMenuButton && mobileMenu && hamburgerIcon && closeIcon) {
-        mobileMenuButton.addEventListener('click', (): void => {
-            // menu toggle
-            const isOpen = !mobileMenu.classList.toggle('hidden');
-            mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
-
-            // icon toggle
-            hamburgerIcon.classList.toggle('hidden');
-            closeIcon.classList.toggle('hidden');
-        });
-    }
+  button.addEventListener('click', () => {
+    const isOpen = !menu.classList.toggle('hidden');
+    button.setAttribute('aria-expanded', String(isOpen));
+    document.getElementById('hamburger-icon')!.classList.toggle('hidden');
+    document.getElementById('close-icon')!.classList.toggle('hidden');
   });
 </script>

@@ -1,0 +1,57 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import CallToAction from '../../components/CallToAction.astro';
+import Prose from '../../components/Prose.astro';
+import { breadcrumbSchema } from '../../site';
+
+export interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({
+    params: { slug: service.id },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+---
+
+<Layout title={service.data.metaTitle} description={service.data.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(breadcrumbSchema([['Home', '/'], ['Services', '/services/'], [service.data.name, `/services/${service.id}/`]]))} />
+  <div class="max-w-3xl mx-auto mt-2">
+    <div class="mb-8">
+      <a
+        href="/services/"
+        class="inline-flex items-center text-blue-700 hover:text-blue-800 font-medium transition-colors duration-200 no-underline"
+      >
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        All services
+      </a>
+    </div>
+
+    <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-2">{service.data.title}</h1>
+
+    <Prose>
+      <Content />
+    </Prose>
+
+    <section class="rounded-lg border border-gray-300 bg-white p-6 sm:p-8 mb-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-3">Seeing Dr. Samson</h2>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        Samson Foot + Ankle is a direct care practice in Oakland, Maine. You do not need a referral or prior authorization to be seen, and you pay at the time of your visit. When surgery is needed, it is performed at MaineGeneral Medical Center's Thayer Campus in Waterville, which bills most insurance plans directly.
+      </p>
+      <p class="mt-4 mb-0 text-lg">
+        <a href="/faq/" class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800">Questions about cost and insurance</a>
+      </p>
+    </section>
+
+    <CallToAction />
+  </div>
+</Layout>

@@ -1,31 +1,32 @@
 ---
+import { site } from '../site';
 ---
 
 <footer class="bg-gray-900 text-white">
-  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 py-4">
+  <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8 py-6">
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center space-y-4 lg:space-y-0">
 
       <!-- copyright and contact -->
-      <div class="flex flex-col px-3 space-y-1">
-        <div class="text-xs text-gray-400 mb-4">
-          <span>© Samson Foot + Ankle, P.A. | Designed by: </span>
-          <a href="http://ericsamson.com" class="no-underline text-blue-400 hover:text-blue-300">ericsamson.com</a>
+      <div class="flex flex-col px-3 space-y-1 text-base text-gray-200">
+        <div class="text-sm text-gray-300 mb-3">
+          <span>© Samson Foot + Ankle, P.A.</span><span class="hidden sm:inline"> | </span>
+          <span class="block sm:inline">Designed by: <a href="https://ericsamson.com" class="text-blue-300 underline underline-offset-2 hover:text-white">ericsamson.com</a></span>
         </div>
-        <div class="text-xs text-gray-400">
-          <span>20 Main St, Oakland, ME 04963</span>
+        <div>
+          <span>{site.street}, {site.city}, {site.region} {site.zip}</span>
         </div>
-        <div class="text-xs text-gray-400">
-          <a href="tel:207-458-1809" class="no-underline hover:text-blue-300">207-458-1809</a>
+        <div>
+          <a href={`tel:${site.phone}`} class="font-semibold text-white underline underline-offset-4 hover:text-blue-300">{site.phone}</a>
         </div>
       </div>
 
       <!-- legal links -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:space-x-2 gap-2 lg:gap-0 px-2 lg:px-0">
-        <a href="/office/" class="no-underline text-xs font-normal text-gray-400 rounded-md px-2 py-1 hover:bg-white/5 hover:text-blue-300">Directions</a>
-        <a href="/contact/" class="no-underline text-xs font-normal text-gray-400 rounded-md px-2 py-1 hover:bg-white/5 hover:text-blue-300">Contact</a>
-        <a href="/nondiscrimination/" class="no-underline text-xs font-normal text-gray-400 rounded-md px-2 py-1 hover:bg-white/5 hover:text-blue-300">Non-discrimination</a>
-        <a href="/patient-privacy/" class="no-underline text-xs font-normal text-gray-400 rounded-md px-2 py-1 hover:bg-white/5 hover:text-blue-300">Patient Privacy</a>
-        <a href="/disclaimer/" class="no-underline text-xs font-normal text-gray-400 rounded-md px-2 py-1 hover:bg-white/5 hover:text-blue-300">Disclaimer</a>
+        <a href="/office/" class="no-underline text-sm text-gray-300 rounded-md px-2 py-2 hover:bg-white/10 hover:text-white">Directions</a>
+        <a href="/contact/" class="no-underline text-sm text-gray-300 rounded-md px-2 py-2 hover:bg-white/10 hover:text-white">Contact</a>
+        <a href="/nondiscrimination/" class="no-underline text-sm text-gray-300 rounded-md px-2 py-2 hover:bg-white/10 hover:text-white">Non-discrimination</a>
+        <a href="/patient-privacy/" class="no-underline text-sm text-gray-300 rounded-md px-2 py-2 hover:bg-white/10 hover:text-white">Patient Privacy</a>
+        <a href="/disclaimer/" class="no-underline text-sm text-gray-300 rounded-md px-2 py-2 hover:bg-white/10 hover:text-white">Disclaimer</a>
       </div>
 
     </div>

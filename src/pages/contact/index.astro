@@ -1,45 +1,47 @@
 ---
-import ContentLayout from '../../layouts/ContentLayout.astro';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../site';
 ---
 
-<ContentLayout title="Contact Us - Samson Foot and Ankle" description="Contact Samson Foot + Ankle in Oakland, Maine. Call 207-458-1809 or send us a message to schedule your podiatry appointment. Located at 20 Main St, Oakland, ME 04963.">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
+<Layout title="Contact Us | Samson Foot + Ankle, Oakland, ME" description={`Contact Samson Foot + Ankle in Oakland, Maine. Call ${site.phone} or send us a message to schedule your podiatry appointment. Located at ${site.street}, ${site.city}, ${site.region} ${site.zip}.`}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 text-center mt-6 mb-8">Contact Us</h1>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
       <div>
 
         <!-- office -->
-        <div class="space-y-0 sm:space-y-6">
+        <div class="space-y-8">
           <div class="flex items-center space-x-3">
-            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-9 h-9 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
             </svg>
             <div>
-              <p class="text-gray-700 mt-8">
+              <p class="text-gray-700">
                 <b>Office Address</b> 
                 <br>
-                20 Main St<br>
-                Oakland, ME 04963
+                {site.street}<br>
+                {site.city}, {site.region} {site.zip}
               </p>
             </div>
           </div>
 
           <div class="flex items-center space-x-3">
-            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-9 h-9 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
             </svg>
             <div>
               <p class="text-gray-700">
-                <b>Phone</b> 
+                <b>Phone</b>
                 <br>
-                207-458-1809
+                <a href={`tel:${site.phone}`} class="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-800">{site.phone}</a>
               </p>
             </div>
           </div>
 
           <div class="flex items-center space-x-3">
-            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-9 h-9 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <rect x="4" y="4" width="16" height="4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="4" y="8" width="16" height="12" rx="1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <line x1="8" y1="12" x2="8" y2="12" stroke-width="2" stroke-linecap="round"/>
@@ -53,13 +55,13 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
               <p class="text-gray-700">
                 <b>Fax</b> 
                 <br>
-                207-955-4837
+                {site.fax}
               </p>
             </div>
           </div>
 
           <div class="flex items-center space-x-3">
-            <svg class="w-5 h-5 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-9 h-9 text-blue-600 flex-shrink-0 p-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
             <div>
@@ -68,9 +70,9 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
                 <p>
                   <b>Office Hours</b> 
                   <br>
-                  Tuesday-Wednesday-Thursday
+                  {site.hoursDays}
                   <br>
-                  9:00 AM - 5:00 PM
+                  {site.hoursTime}
                 </p>
               </div>
             </div>
@@ -79,11 +81,11 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
         </div>
 
         <!-- emergencies -->
-        <div class="hidden sm:block mt-2 sm:mt-8 p-4 bg-white rounded-lg shadow-sm">
+        <div class="mt-6 sm:mt-8 p-4 bg-white rounded-lg border border-gray-300">
           <div class="flex items-center space-x-3">
             <span class="text-3xl flex-shrink-0 p-2">⚠️</span>
             <div>
-              <p class="text-sm text-gray-700">
+              <p class="text-base text-gray-700">
                 <b>Medical Emergency</b>
                 <br>
                 For medical emergencies, please call 911 or go to your nearest emergency room.
@@ -112,7 +114,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
           </div>
 
           <div>
-            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+            <label for="name" class="block text-base font-medium text-gray-800 mb-2">
               Full Name *
             </label>
             <input
@@ -120,13 +122,13 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
               id="name"
               name="name"
               required
-              class="w-full px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-colors duration-200"
+              class="w-full px-4 py-3 border border-gray-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600 outline-none transition-colors duration-200"
               placeholder="Your full name"
             />
           </div>
 
           <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+            <label for="email" class="block text-base font-medium text-gray-800 mb-2">
               Email Address *
             </label>
             <input
@@ -134,33 +136,33 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
               id="email"
               name="email"
               required
-              class="w-full px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-colors duration-200"
+              class="w-full px-4 py-3 border border-gray-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600 outline-none transition-colors duration-200"
               placeholder="your.email@example.com"
             />
           </div>
 
           <div>
-            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+            <label for="phone" class="block text-base font-medium text-gray-800 mb-2">
               Phone Number
             </label>
             <input
               type="tel"
               id="phone"
               name="phone"
-              class="w-full px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-colors duration-200"
+              class="w-full px-4 py-3 border border-gray-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600 outline-none transition-colors duration-200"
               placeholder="(555) 123-4567"
             />
           </div>
 
           <div>
-            <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+            <label for="subject" class="block text-base font-medium text-gray-800 mb-2">
               Subject *
             </label>
             <select
               id="subject"
               name="subject"
               required
-              class="w-full px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-colors duration-200"
+              class="w-full px-4 py-3 border border-gray-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600 outline-none transition-colors duration-200"
             >
               <option value="">Select a topic</option>
               <option value="new-patient">New Patient Inquiry</option>
@@ -171,7 +173,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
           </div>
 
           <div>
-            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">
+            <label for="message" class="block text-base font-medium text-gray-800 mb-2">
               Message *
             </label>
             <textarea
@@ -179,7 +181,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
               name="message"
               required
               rows="5"
-              class="w-full px-4 py-3 border border-gray-300 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 outline-none transition-colors duration-200 resize-vertical"
+              class="w-full px-4 py-3 border border-gray-500 focus:border-blue-600 focus:ring-2 focus:ring-blue-600 outline-none transition-colors duration-200 resize-vertical"
               placeholder="Please describe how we can help you..."
             ></textarea>
           </div>
@@ -200,14 +202,13 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
       </div>
     </div>
   </div>
-</ContentLayout>
+</Layout>
 
 <style>
   input::placeholder,
   textarea::placeholder {
-    color: #9CA3AF;
+    color: #6b7280;
     opacity: 1;
-    font-style: italic;
   }
 
   input:focus,
@@ -228,19 +229,4 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
     appearance: none;
   }
 
-  @media (max-width: 640px) {
-    .max-w-4xl {
-      max-width: 100%;
-    }
-
-    .grid {
-      gap: 1.5rem;
-    }
-
-    input, textarea, select {
-      min-width: 0;
-      width: 100%;
-      box-sizing: border-box !important;
-    }
-  }
 </style>

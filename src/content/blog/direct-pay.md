@@ -3,10 +3,8 @@ title: "Direct Care Podiatric Care: A Patient-Centered Approach"
 description: "Explore how Direct Podiatric Care eliminates insurance barriers and prioritizes your health outcomes."
 publishDate: 2025-09-14
 author: "Dr. Richard T. Samson"
-image: "/blog/direct-care/freedom.jpg"
+image: "../../assets/blog/direct-care/freedom.jpg"
 ---
-
-# Direct Care Podiatric Care: A Patient-Centered Approach
 
 When foot pain strikes, traditional healthcare often introduces unnecessary delays and complications. Direct Care - podiatric care offers a streamlined alternative that prioritizes your health over administrative processes.
 

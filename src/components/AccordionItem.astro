@@ -1,0 +1,53 @@
+---
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<details class="group border-b border-gray-200 last:border-b-0">
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 sm:px-7 text-lg sm:text-xl font-semibold text-gray-900 hover:bg-gray-50 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
+    <span>{title}</span>
+    <!-- plus turns into minus and the circle fills, so the open state never relies on color alone -->
+    <span aria-hidden="true" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-blue-700 text-blue-700 transition-colors group-open:bg-blue-700 group-open:text-white">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M5 12h14" />
+        <path d="M12 5v14" class="transition-opacity group-open:opacity-0" />
+      </svg>
+    </span>
+  </summary>
+  <div class="answer px-5 sm:px-7 pb-6 text-lg leading-relaxed text-gray-700 max-w-3xl">
+    <slot />
+  </div>
+</details>
+
+<style>
+  .answer :global(p) {
+    margin: 0;
+  }
+
+  .answer :global(* + *) {
+    margin-top: 1rem;
+  }
+
+  /* opening slides the answer down where supported; other browsers just open it */
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete;
+    }
+  }
+</style>
