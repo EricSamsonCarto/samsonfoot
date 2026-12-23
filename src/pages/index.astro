@@ -94,9 +94,6 @@ import certImage from '../../public/cert.png';
 			]
 		}
 	</script>
-	<noscript slot="head">
-		<style>.hero-text .word, .buttons-section { opacity: 1 !important; transform: none !important; }</style>
-	</noscript>
 	<section class="hero-gradient min-h-[70vh] flex flex-col items-center justify-center px-6 sm:px-8 lg:px-12 pb-1">
 		<div class="text-center max-w-4xl mx-auto">
 			<div class="hero-text mb-4">
@@ -199,33 +196,39 @@ import certImage from '../../public/cert.png';
 </LandingLayout>
 
 <style>
+  /* pure CSS so the order never depends on when JS runs: words slide in one by one, then buttons fade */
   .hero-text .word {
-    opacity: 0;
-    transform: translateX(-30px);
-    transition: all 0.6s ease-out;
+    animation: word-in 0.6s ease-out both;
   }
-
-  .hero-text .word.animate-in {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .hero-text .word.animate-special {
-    transform: translateX(0) scale(1.1);
-    transition: all .8s ease-out;
-  }
-
-  .hero-text .word.animate-settle {
-    transform: translateX(0) scale(1);
+  .hero-text .word:nth-child(1) { animation-delay: 0.15s; }
+  .hero-text .word:nth-child(2) { animation-delay: 0.4s; }
+  .hero-text .word:nth-child(3) {
+    animation: word-in 0.6s ease-out 0.65s both, word-pop 0.8s ease-out 0.65s;
   }
 
   .buttons-section {
-    opacity: 0;
-    transition: opacity 0.8s ease-in-out;
+    animation: fade-in 0.8s ease-in-out 1.3s both;
   }
 
-  .buttons-section.fade-in {
-    opacity: 1;
+  @keyframes word-in {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes word-pop {
+    50% { scale: 1.1; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-text .word,
+    .buttons-section {
+      animation: none;
+    }
   }
 
   .hero-gradient {
@@ -247,47 +250,3 @@ import certImage from '../../public/cert.png';
   }
 </style>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const words = document.querySelectorAll<HTMLElement>('.hero-text .word');
-    const buttonsSection = document.querySelector('.buttons-section');
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      words.forEach(word => {
-        word.style.opacity = '1';
-        word.style.transform = 'translateX(0)';
-      });
-      if (buttonsSection instanceof HTMLElement) {
-        buttonsSection.style.opacity = '1';
-      }
-      return;
-    }
-
-    // Animate words
-    setTimeout(() => {
-      words[0]?.classList.add('animate-in');
-    }, 150);
-
-    setTimeout(() => {
-      words[1]?.classList.add('animate-in');
-    }, 400);
-
-    setTimeout(() => {
-      words[2]?.classList.add('animate-in', 'animate-special');
-
-      setTimeout(() => {
-        words[2]?.classList.remove('animate-special');
-        words[2]?.classList.add('animate-settle');
-      }, 400);
-
-      // Show buttons after text animation
-      setTimeout(() => {
-        if (buttonsSection instanceof HTMLElement) {
-          buttonsSection.classList.add('fade-in');
-        }
-      }, 600);
-    }, 650);
-  });
-</script>
